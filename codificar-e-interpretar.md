@@ -5,15 +5,13 @@
 **José Carlos Porto Arcoverde Jr.**  
 CESAR School / Instituto Fab Lab Rec — Recife, PE
 
----
 
 ## Resumo
 
-Este artigo argumenta que o ato de codificar dados qualitativos não é um procedimento técnico neutro, mas uma prática interpretativa constitutivamente política. A partir de três eixos teóricos, o texto constrói uma base epistemológica para essa afirmação: a análise temática reflexiva de Braun e Clarke (2006, 2019), que situa o pesquisador como coconstrutor dos dados; os saberes situados de Haraway (1988), que demonstram a impossibilidade do conhecimento produzido de lugar nenhum; e a distinção entre consciência ingênua e consciência crítica elaborada por Álvaro Vieira Pinto (1960, 2005), que radica o problema epistemológico no contexto histórico e nacional brasileiro. O argumento central é que a pretensão de neutralidade analítica constitui um caso específico de consciência ingênua, e que pesquisadores situados no Brasil dispõem de razões teóricas, históricas e políticas para recusar essa pretensão. O artigo conclui indicando implicações para o design de ferramentas de análise qualitativa que pretendam servir a comunidades de pesquisa do Sul Global.
+Este artigo argumenta que o ato de codificar dados qualitativos não é um procedimento técnico neutro, mas uma prática interpretativa constitutivamente política. A partir de três eixos teóricos, o texto constrói uma base epistemológica para essa afirmação: a análise temática reflexiva de Braun e Clarke (2006, 2019), que situa o pesquisador como coconstrutor dos dados; os saberes situados de Haraway (1988), que demonstram a impossibilidade do conhecimento produzido de lugar nenhum; e a distinção entre consciência ingênua e consciência crítica elaborada por Álvaro Vieira Pinto (1960, 2005), que contextualiza o problema epistemológico no contexto histórico e nacional brasileiro. O argumento central é que a pretensão de neutralidade analítica constitui um caso específico de consciência ingênua, e que pesquisadores situados no Brasil dispõem de razões teóricas, históricas e políticas para recusar essa pretensão. O artigo conclui indicando implicações para o design de ferramentas de análise qualitativa que pretendam servir a comunidades de pesquisa do Sul Global.
 
 **Palavras-chave:** análise temática reflexiva; saberes situados; consciência crítica; epistemologia decolonial; pesquisa qualitativa.
 
----
 
 ## Abstract
 
@@ -21,7 +19,6 @@ This article argues that the act of qualitatively coding data is not a neutral t
 
 **Keywords:** reflexive thematic analysis; situated knowledges; critical consciousness; decolonial epistemology; qualitative research.
 
----
 
 ## 1 Introdução
 
@@ -33,7 +30,6 @@ O presente artigo desenvolve esse argumento em três movimentos. O primeiro exam
 
 O artigo dirige-se a pesquisadores que usam ou pretendem usar ferramentas de análise qualitativa, em especial àqueles que trabalham com populações historicamente subalternas ou em contextos institucionais periféricos, nos quais a escolha de como nomear os dados tem consequências que ultrapassam o relatório final.
 
----
 
 ## 2 Análise Temática como Prática Interpretativa
 
@@ -53,7 +49,6 @@ Saldaña (2021), autor do manual de codificação mais amplamente citado em ciê
 
 O que fica claro, ao examinar esses fundamentos, é que a análise temática reflexiva não pode ser descrita como apolítica no sentido de separada de valores e posições. A construção de categorias é sempre uma operação que inclui e exclui, que enfatiza determinados aspectos e silencia outros, que articula certos sentidos e desautoriza outros. O que não é reconhecido como categoria não é analisado. O que não é analisado tende a permanecer invisível. E o que permanece invisível nos dados de pesquisa tende a permanecer invisível nas políticas, nos programas e nas intervenções que os dados pretendem informar.
 
----
 
 ## 3 Saberes Situados e a Impossibilidade da Neutralidade
 
@@ -73,7 +68,6 @@ Ver bem, na perspectiva de Haraway, não significa ver tudo: significa saber o q
 
 Para ferramentas de análise qualitativa, e mais especificamente para softwares de análise temática, o argumento de Haraway impõe uma série de perguntas que raramente são formuladas. De onde veio a interface que organiza os dados? Quais categorias a arquitetura do sistema torna mais fáceis de construir e quais torna mais difíceis? O modelo de análise pressuposto pela ferramenta corresponde a que tradição epistemológica? Essas perguntas não são ornamentais. Um sistema que organiza os dados em categorias hierárquicas já inscreve na análise uma ontologia particular, aquela em que as relações entre conceitos são relações de inclusão e não de intersecção ou de tensão. Um sistema que mede a validade de um tema pela frequência de ocorrência já inscreve na análise uma epistemologia quantitativista.
 
----
 
 ## 4 Consciência Ingênua, Consciência Crítica e Pesquisa Situada no Brasil
 
@@ -95,7 +89,6 @@ A consciência crítica que Vieira Pinto propõe não é um estado que se alcan�
 
 Essas perguntas não são obstáculos à pesquisa: são as perguntas que a pesquisa crítica precisa fazer para ser epistemicamente responsável. Em um contexto em que a pesquisa qualitativa é cada vez mais mobilizada para informar políticas públicas e intervenções em comunidades frequentemente incapazes de contestar os enquadramentos que a pesquisa impõe a sua realidade, a responsabilidade epistêmica não é uma postura acadêmica opcional. É uma exigência ética derivada das condições materiais do campo.
 
----
 
 ## 5 Articulação: o que fazer com o reconhecimento de que codificar é político
 
@@ -111,7 +104,6 @@ A articulação dessas três tradições produz um conjunto de implicações par
 
 Há também implicações para a formação de pesquisadores. O ensino de metodologia qualitativa nas universidades brasileiras tende a tratar a codificação como habilidade técnica que se aprende pela repetição, quando deveria tratá-la como prática reflexiva que se desenvolve pela interrogação contínua. Ensinar a codificar sem ensinar a interrogar os próprios códigos é reproduzir a consciência ingênua no interior das práticas científicas, com consequências que afetam a qualidade do conhecimento produzido e a capacidade desse conhecimento de servir às comunidades que a pesquisa pretende compreender.
 
----
 
 ## 6 Considerações Finais
 
@@ -129,7 +121,6 @@ Para o Brasil de hoje, quando universidades públicas do Norte e Nordeste produz
 
 Isso não significa que toda pesquisa qualitativa precise tornar-se manifesto político. Significa que toda pesquisa qualitativa que pretenda produzir conhecimento rigoroso sobre a realidade social precisa reconhecer que o ato de nomear essa realidade é, em si mesmo, um ato que tem consequências. Codificar é escolher. Escolher é interpretar. Interpretar é, sempre, um ato situado, histórico e portanto político. O reconhecimento disso não enfraquece a pesquisa: é o que a torna capaz de ser o que afirma ser.
 
----
 
 ## Referências
 
@@ -153,13 +144,13 @@ SALDAÑA, Johnny. **The Coding Manual for Qualitative Researchers**. 4. ed. Lond
 
 SANTOS, Boaventura de Sousa. **Epistemologies of the South: justice against epistemicide**. Boulder: Paradigm, 2014.
 
-VIEIRA PINTO, Álvaro. **Consciência e realidade nacional**. 2 v. Rio de Janeiro: ISEB, 1960. [Reedição: Rio de Janeiro: Contraponto, 2020.]
+VIEIRA PINTO, Álvaro. **Consciência e realidade nacional**. 2 v. Rio de Janeiro: ISEB, 1960. \[Reedição: Rio de Janeiro: Contraponto, 2020.\]
 
 VIEIRA PINTO, Álvaro. **O conceito de tecnologia**. 2 v. Rio de Janeiro: Contraponto, 2005.
 
 VIEIRA PINTO, Álvaro. **Ideologia e desenvolvimento nacional**. Rio de Janeiro: ISEB, 1956.
 
----
 
 *Artigo preparado em Abril de 2026.*  
 *Instituto Fab Lab Rec / CESAR School — Recife, PE*
+

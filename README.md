@@ -1,87 +1,254 @@
-# trama
+# TRAMA App
 
-**Pesquisa qualitativa que se compõe.**
+**Pesquisa qualitativa que se compoe.**
 
-Software web de análise de dados qualitativos para times de UX e Produto. Codifique, categorize e extraia insights de transcrições, notas de campo e surveys — sem IA, sem dependências externas, sem envio de dados a terceiros.
+Versao: 0.3.0 | Licenca: AGPL-3.0-or-later
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
 ---
 
-## O que é
+## Descricao
 
-TRAMA é uma alternativa web-first, leve e acessível a ferramentas como ATLAS.ti e NVivo. Foi projetado para pesquisadores que precisam de uma ferramenta de análise qualitativa sem a complexidade e o custo de soluções enterprise.
+TRAMA e uma plataforma web de Analise de Dados Qualitativos (QDA), alternativa open-source ao ATLAS.ti e NVivo. Permite que pesquisadores codifiquem, categorizem e realizem analise tematica de transcricoes, notas de campo e surveys. O sistema opera sem IA -- todo controle analitico permanece com o pesquisador, garantindo privacidade absoluta e autonomia interpretativa.
 
-O sistema opera sem IA: todos os processos analíticos são conduzidos manualmente pelo pesquisador, garantindo controle total sobre a interpretação dos dados e privacidade absoluta.
+Disponivel em: [https://app.trama.app.br](https://app.trama.app.br)
 
-## Por que mais um QDA?
+## Tecnologias
 
-| | ATLAS.ti | NVivo | Taguette | QualCoder | **TRAMA** |
-|---|---|---|---|---|---|
-| Plataforma | Desktop | Desktop | Web | Desktop | **Web + PWA** |
-| Colaboração | Básica | Limitada | Não | Não | **Tempo real** |
-| Temas | Sim | Sim | Não | Não | **Sim** |
-| Upload mídia | Sim | Sim | Não | Sim | **Sim** |
-| E2EE | Não | Não | Não | Não | **Planejado** |
-| Preço/ano | €300+ | $299+ | Grátis | Grátis | **R$ 0-400** |
-| Licença | Proprietária | Proprietária | AGPL | MIT | **AGPL-3.0** |
+| Categoria | Tecnologias |
+|---|---|
+| Framework | Next.js 14 (App Router), React 18, TypeScript 5 |
+| Estilizacao | Tailwind CSS 3, PostCSS |
+| Banco de Dados | PostgreSQL 16, Prisma 6 ORM |
+| Autenticacao | NextAuth.js 4 (JWT + Credentials) |
+| Visualizacao | D3.js (grafo de temas), Recharts |
+| Internacionalizacao | next-intl (PT, EN, ES) |
+| Pagamentos | Mercado Pago (assinaturas) |
+| Email | Resend (convites, notificacoes) |
+| Exportacao | jsPDF, Markdown |
+| Testes | Vitest, GitHub Actions |
+| Infraestrutura | Docker, docker-compose, Nginx |
 
 ## Funcionalidades
 
-- **Projetos** — crie projetos com nome, descrição e cor para organizar suas pesquisas
-- **Documentos** — importe TXT, MD, PDF, DOCX ou cole texto diretamente
-- **Áudio e vídeo** — faça upload de MP3, WAV, MP4, WebM com player integrado
-- **Códigos** — crie códigos hierárquicos (pai/filho) com cores e descrições
-- **Codificação** — selecione texto e atribua códigos com memo opcional
-- **Temas** — agrupe códigos em temas analíticos (Braun & Clarke)
-- **Filtro por tema** — filtre os highlights do leitor por tema
-- **Busca** — busque termos em todos os documentos do projeto (⌘K)
-- **Exportação** — exporte relatórios em PDF e Markdown com análise temática
-- **Criação inline** — crie códigos diretamente no popup de codificação
+- Projetos com nome, descricao e cor para organizar pesquisas
+- Importacao de documentos TXT, MD, PDF, DOCX e colagem de texto
+- Player de audio/video com codificacao inline (MP3, WAV, MP4, WebM)
+- Codigos hierarquicos (pai/filho) com cores e descricoes
+- Codificacao por selecao de texto com memo opcional
+- Criacao inline de codigos no popup de codificacao
+- Memorandos analiticos editaveis, vinculaveis a documentos e codificaveis
+- Temas analiticos (metodo Braun & Clarke) com CRUD completo
+- Grafo de temas interativo com D3.js
+- Filtro de highlights por tema
+- Busca full-text em todos os documentos (Cmd+K)
+- Exportacao de relatorios em PDF e Markdown
+- Criptografia E2EE (AES-256-GCM + PBKDF2)
+- Convites por email com template HTML via Resend
+- Colaboracao baseada em papeis (roles)
+- Planos de assinatura: Free, Pro (R$ 39/mes), Team (R$ 99/mes)
+- Painel administrativo
+- Suporte PWA e fila offline
+- Internacionalizacao PT/EN/ES
 
-## Quick Start
+## Arquitetura
+
+A aplicacao segue o modelo Next.js App Router com rotas de API integradas. O PostgreSQL roda em container Docker separado com Prisma ORM gerenciando o schema e as migracoes. A autenticacao e gerenciada pelo NextAuth.js com estrategia JWT. O frontend consome as API routes do proprio Next.js, e as integracoes externas (Mercado Pago, Resend) sao feitas via server actions e API routes.
+
+```
+trama-app/
+  src/
+    app/          -- App Router (paginas e API routes)
+    components/   -- Componentes React reutilizaveis
+    lib/          -- Utilitarios, auth, db
+    i18n/         -- Configuracao de internacionalizacao
+  prisma/         -- Schema, migracoes e seed
+  public/         -- Assets estaticos
+  messages/       -- Traducoes (PT, EN, ES)
+  nginx/          -- Configuracao de proxy reverso
+  uploads/        -- Arquivos enviados pelos usuarios
+```
+
+## Instalacao Local
+
+### Pre-requisitos
+
+- Node.js 20+
+- npm 9+
+- Docker e Docker Compose
+- Git
+
+### Passo a passo
 
 ```bash
-git clone https://github.com/seu-usuario/trama.git
-cd trama
+# 1. Clonar o repositorio
+git clone https://github.com/hdmabuse/trama-app.git
+cd trama-app
+
+# 2. Configurar variaveis de ambiente
 cp .env.example .env
-docker compose up -d && npm install && npm run setup
+# Edite .env com suas configuracoes (ao menos NEXTAUTH_SECRET)
+
+# 3. Subir o banco PostgreSQL com Docker
+docker compose up -d
+
+# 4. Instalar dependencias
+npm install
+
+# 5. Gerar Prisma Client, criar banco e popular com dados iniciais
+npm run setup
+
+# 6. Iniciar servidor de desenvolvimento
 npm run dev
 ```
 
-Abra **http://localhost:3000** e faça login com:
+Acesse **http://localhost:3000** e faca login com:
 
-| | |
+| Campo | Valor |
 |---|---|
 | Email | `pesquisador@trama.app.br` |
 | Senha | `trama2026` |
 
-## Stack
+### Comandos uteis
 
-Next.js 14 · TypeScript · Prisma · PostgreSQL · Tailwind CSS · NextAuth · jsPDF
+```bash
+npm run test              # Executar testes (Vitest)
+npm run db:studio         # Abrir Prisma Studio
+npm run db:reset          # Resetar banco e reseedar
+npm run lint              # Verificar lint
+```
 
-## Deploy em VPS
+## Instalacao em Droplet (Digital Ocean)
 
-O projeto inclui Dockerfile e docker-compose.prod.yml prontos para deploy. Consulte o [Guia de Instalação](GUIA-INSTALACAO.md) para instruções completas.
+### Pre-requisitos
+
+- Servidor Ubuntu 22.04+ com acesso SSH
+- Docker e Docker Compose instalados
+- Dominio configurado apontando para o IP do servidor
+
+### Acesso ao servidor
+
+```bash
+ssh root@143.198.177.192
+```
+
+### Instalar Docker (se necessario)
+
+```bash
+apt update && apt install -y docker.io docker-compose
+systemctl enable docker
+```
+
+### Clonar e configurar
+
+```bash
+mkdir -p /opt/trama-app
+cd /opt/trama-app
+git clone https://github.com/hdmabuse/trama-app.git .
+cp .env.example .env
+nano .env
+# Configure DATABASE_URL, NEXTAUTH_SECRET, NEXTAUTH_URL, RESEND_API_KEY,
+# MERCADO_PAGO_ACCESS_TOKEN, etc.
+```
+
+### Build e execucao
 
 ```bash
 docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-## Roadmap
+### Verificar status
 
-| Fase | Status | Escopo |
-|---|---|---|
-| 1 — MVP | ✅ Concluído | Auth, projetos, documentos, códigos, codificação |
-| 2 — Temas | ✅ Concluído | Análise temática, busca, filtros, export |
-| 3 — Colaboração | Planejado | Convites, roles, comentários |
-| 4 — Visualização | Planejado | Matriz tema×doc, word cloud, dashboard |
-| 5 — E2EE | Planejado | Criptografia de ponta-a-ponta |
+```bash
+docker compose -f docker-compose.prod.yml ps
+docker compose -f docker-compose.prod.yml logs -f
+```
 
-## Licença
+### Configurar Nginx como proxy reverso
 
-AGPL-3.0-or-later. Veja [LICENSE](LICENSE).
+```bash
+apt install -y nginx
+nano /etc/nginx/sites-available/trama-app
+```
 
----
+```nginx
+server {
+    listen 80;
+    server_name app.trama.app.br;
 
-**trama.app.br**
+    location / {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
+```bash
+ln -s /etc/nginx/sites-available/trama-app /etc/nginx/sites-enabled/
+nginx -t && systemctl reload nginx
+```
+
+### SSL com Let's Encrypt
+
+```bash
+apt install -y certbot python3-certbot-nginx
+certbot --nginx -d app.trama.app.br
+```
+
+### Backup do banco
+
+```bash
+docker exec trama-db pg_dump -U trama trama > backup_$(date +%Y%m%d).sql
+```
+
+## Workshop Proposto (3-4 horas)
+
+### Modulo 1: Introducao e Configuracao (45 min)
+
+- O que e analise de dados qualitativos? Por que o TRAMA?
+- Diferencas entre TRAMA, ATLAS.ti, NVivo e Taguette
+- Criacao de conta e primeiro projeto
+- Conhecendo a interface: projetos, documentos, codigos, temas, memorandos
+- Configuracao de perfil e preferencias de idioma
+
+### Modulo 2: Codificacao e Analise (1 hora)
+
+- Importacao de documentos (TXT, MD, PDF, DOCX)
+- Criacao de codigos hierarquicos com cores
+- Pratica: codificar uma entrevista transcrita
+- Criacao inline de codigos
+- Uso de memorandos para reflexoes analiticas
+- Busca full-text (Cmd+K)
+
+### Modulo 3: Analise Tematica e Visualizacao (1 hora)
+
+- Agrupamento de codigos em temas (metodo Braun & Clarke)
+- Navegacao no grafo de temas (D3.js)
+- Filtro de highlights por tema
+- Exportacao de relatorio em PDF e Markdown
+- Interpretacao dos resultados
+
+### Modulo 4: Colaboracao e Proximos Passos (45 min)
+
+- Convite de colaboradores por email
+- Papeis e permissoes
+- Visao geral dos planos (Free, Pro, Team)
+- Criptografia E2EE e privacidade
+- Duvidas e exploracao livre
+- Recursos adicionais e comunidade
+
+## Status do Projeto
+
+Em desenvolvimento ativo. Versao 0.3.0 implantada em https://app.trama.app.br.
+
+## Licenca
+
+AGPL-3.0-or-later. Consulte o arquivo [LICENSE](LICENSE).

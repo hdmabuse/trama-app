@@ -1,72 +1,43 @@
-import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/db";
-import { createSubscriptionCheckout, cancelSubscription } from "@/lib/mercadopago";
-
-const PLAN_HIERARCHY: Record<string, number> = {
-  FREE: 0,
-  PRO: 1,
-  TEAM: 2,
-};
+import { NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { upgradeSubscription } from '@/lib/billing-service';
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user) {
-    return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
+    return NextResponse.json({ error: 'Nao autenticado' }, { status: 401 });
   }
 
   const body = await req.json();
-  const targetPlan = body.plan as "PRO" | "TEAM";
+  const targetPlan = body.plan as 'PRO' | 'TEAM';
 
-  if (!targetPlan || !["PRO", "TEAM"].includes(targetPlan)) {
-    return NextResponse.json({ error: "Plano inválido" }, { status: 400 });
-  }
-
-  const currentSubscription = await prisma.subscription.findFirst({
-    where: {
-      userId: session.user.id,
-      status: { in: ["ACTIVE", "PENDING"] },
-    },
-  });
-
-  if (currentSubscription) {
-    const currentLevel = PLAN_HIERARCHY[currentSubscription.plan] || 0;
-    const targetLevel = PLAN_HIERARCHY[targetPlan];
-
-    if (targetLevel <= currentLevel) {
-      return NextResponse.json(
-        { error: "Plano selecionado não é um upgrade" },
-        { status: 400 }
-      );
-    }
-
-    await cancelSubscription(currentSubscription.mercadoPagoId);
-
-    await prisma.subscription.update({
-      where: { id: currentSubscription.id },
-      data: { status: "CANCELLED", cancelAtPeriodEnd: true },
-    });
+  if (!targetPlan || !['PRO', 'TEAM'].includes(targetPlan)) {
+    return NextResponse.json({ error: 'Plano invalido' }, { status: 400 });
   }
 
   try {
-    const userEmail = session.user.email || "";
-    const result = await createSubscriptionCheckout(
+    const userEmail = session.user.email || '';
+    const result = await upgradeSubscription(
       session.user.id,
       userEmail,
-      targetPlan
+      targetPlan,
     );
 
     return NextResponse.json({
-      checkoutUrl: result.initPoint,
+      checkoutUrl: result.checkoutUrl,
       planId: result.planId,
       price: result.price,
     });
   } catch (error) {
-    console.error("[BILLING_UPGRADE]", error);
+    const msg = (error as Error).message;
+    if (msg.includes('nao e um upgrade')) {
+      return NextResponse.json({ error: msg }, { status: 400 });
+    }
+    console.error('[BILLING_UPGRADE]', error);
     return NextResponse.json(
-      { error: "Erro ao processar upgrade" },
-      { status: 500 }
+      { error: 'Erro ao processar upgrade' },
+      { status: 500 },
     );
   }
 }

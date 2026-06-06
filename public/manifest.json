@@ -1,0 +1,16 @@
+{
+  "name": "TRAMA — Pesquisa Qualitativa",
+  "short_name": "TRAMA",
+  "description": "Análise de dados qualitativos",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fafaf9",
+  "theme_color": "#6366f1",
+  "categories": ["productivity", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml" },
+    { "src": "/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

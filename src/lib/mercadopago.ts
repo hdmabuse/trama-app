@@ -52,6 +52,7 @@ export async function createSubscriptionCheckout(
   });
 
   return {
+    checkoutUrl: result.init_point!,
     initPoint: result.init_point!,
     planId,
     price: PLAN_PRICES[plan],

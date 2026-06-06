@@ -158,7 +158,7 @@ export function TextReader({
         {isMemo && !isEditing && (
           <button
             onClick={startEditing}
-            className="flex items-center gap-1 px-2 py-1 text-[11px] rounded-md border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 transition"
+            className="flex items-center gap-1 px-2 py-1 text-[11px] rounded-md border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 transition min-h-[44px]"
           >
             <Ic d={ic.edit} className="w-3 h-3" />
             Editar
@@ -259,7 +259,7 @@ export function TextReader({
       )}
 
       {/* Text area */}
-      <div className="flex-1 overflow-y-auto bg-white p-8 scrollbar-thin">
+      <div className="flex-1 overflow-y-auto bg-white p-4 sm:p-8 scrollbar-thin">
         {isEditing ? (
           <textarea
             value={editContent}

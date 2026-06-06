@@ -18,6 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link href="/admin" className="block px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 rounded-lg">Visão geral</Link>
             <Link href="/admin/convites" className="block px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 rounded-lg">Convites</Link>
             <Link href="/admin/usuarios" className="block px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 rounded-lg">Usuários</Link>
+            <Link href="/admin/cobranca" className="block px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 rounded-lg">Cobrança</Link>
           </nav>
           <div className="mt-8 pt-4 border-t border-stone-100">
             <Link href="/dashboard" className="block px-3 py-2 text-sm text-stone-400 hover:text-stone-600 rounded-lg">← Voltar ao dashboard</Link>

@@ -1,17 +1,18 @@
-import { NextAuthOptions } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
-import { compare } from "bcryptjs";
-import { prisma } from "./db";
+import { NextAuthOptions } from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
+import { compare } from 'bcryptjs';
+import { prisma } from './db';
+import { getCurrentSubscription } from './billing-service';
 
 export const authOptions: NextAuthOptions = {
-  pages: { signIn: "/login" },
-  session: { strategy: "jwt" },
+  pages: { signIn: '/login' },
+  session: { strategy: 'jwt' },
   providers: [
     CredentialsProvider({
-      name: "Email",
+      name: 'Email',
       credentials: {
-        email: { label: "Email", type: "email" },
-        password: { label: "Senha", type: "password" },
+        email: { label: 'Email', type: 'email' },
+        password: { label: 'Senha', type: 'password' },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
@@ -49,20 +50,15 @@ export const authOptions: NextAuthOptions = {
         token.isAdmin = user.isAdmin;
       }
 
-      const subscription = await prisma.subscription.findFirst({
-        where: {
-          userId: token.id,
-          status: { in: ["ACTIVE", "PAST_DUE"] },
-        },
-        select: {
-          plan: true,
-          status: true,
-          currentPeriodEnd: true,
-          cancelAtPeriodEnd: true,
-        },
-      });
-
-      token.subscription = subscription;
+      const sub = await getCurrentSubscription(token.id);
+            token.subscription = sub
+        ? {
+            plan: sub.plan as 'FREE' | 'PRO' | 'TEAM',
+            status: sub.status,
+            currentPeriodEnd: sub.currentPeriodEnd ?? new Date(),
+            cancelAtPeriodEnd: sub.cancelAtPeriodEnd,
+          }
+        : null;
 
       return token;
     },

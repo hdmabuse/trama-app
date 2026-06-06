@@ -41,17 +41,17 @@ export function DocumentPanel({ documents, activeDocIdx, onSelect, onUpload, onA
   }
 
   return (
-    <div className="w-[20%] min-w-[180px] border-r border-stone-200 bg-white flex flex-col overflow-hidden">
+    <div className="w-full lg:w-[20%] lg:min-w-[180px] border-r border-stone-200 bg-white flex flex-col overflow-hidden">
       <div className="p-3 flex items-center justify-between">
         <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">Documentos</span>
         <div className="flex gap-1">
-          <button onClick={onUpload} className="p-1 rounded bg-stone-50 hover:bg-trama-50 text-trama-500" title="Upload">
+          <button onClick={onUpload} className="p-1 rounded bg-stone-50 hover:bg-trama-50 text-trama-500 min-w-[44px] min-h-[44px] flex items-center justify-center" title="Upload">
             <Ic d={ic.upload} className="w-3.5 h-3.5" />
           </button>
-          <button onClick={onAddDoc} className="p-1 rounded bg-stone-50 hover:bg-trama-50 text-trama-500" title="Colar texto">
+          <button onClick={onAddDoc} className="p-1 rounded bg-stone-50 hover:bg-trama-50 text-trama-500 min-w-[44px] min-h-[44px] flex items-center justify-center" title="Colar texto">
             <Ic d={ic.plus} className="w-3.5 h-3.5" />
           </button>
-          <button onClick={onNewMemo} className="p-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-500" title="Novo memorando">
+          <button onClick={onNewMemo} className="p-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-500 min-w-[44px] min-h-[44px] flex items-center justify-center" title="Novo memorando">
             <Ic d={ic.memo} className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -97,7 +97,7 @@ export function DocumentPanel({ documents, activeDocIdx, onSelect, onUpload, onA
             <button
               key={doc.id}
               onClick={() => onSelect(oi)}
-              className={`w-full text-left px-3 py-2.5 transition border-l-[3px] ${
+              className={`w-full text-left px-3 py-3 sm:py-2.5 transition border-l-[3px] ${
                 activeDocIdx === oi
                   ? isMemo
                     ? "bg-amber-50 border-amber-400"
